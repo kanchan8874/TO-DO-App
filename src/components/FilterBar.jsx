@@ -5,15 +5,15 @@ const FilterBar = () => {
 
   const getButtonStyle = (buttonFilter) => {
     const isActive = filter === buttonFilter;
-    return `px-5 py-2 rounded-lg font-medium transition-all duration-200 border ${
+    return `px-4 sm:px-5 py-2 rounded-lg font-semibold transition-all duration-200 ${
       isActive
-        ? 'bg-blue-600 text-white border-blue-600 shadow-md shadow-blue-500/30'
-        : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
+        ? 'bg-white shadow text-blue-600'
+        : 'text-gray-500 hover:text-gray-700'
     }`;
   };
 
   return (
-    <div className="flex flex-row justify-center items-center gap-3 w-full py-4">
+    <div className="bg-gray-100 p-1 rounded-xl flex flex-row flex-wrap justify-center items-center gap-1 w-full">
       <button
         onClick={() => setFilter('all')}
         className={getButtonStyle('all')}

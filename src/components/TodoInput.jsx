@@ -24,14 +24,14 @@ const TodoInput = () => {
       <input
         type="text"
         placeholder="Add a new task..."
-        className="flex-1 w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-shadow bg-white text-gray-800"
+        className="flex-1 w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-400 transition-all bg-white text-gray-800"
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
         onKeyDown={handleKeyDown}
       />
       <button
         onClick={handleAdd}
-        className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm flex items-center justify-center min-w-[100px]"
+        className="bg-blue-600 text-white px-6 py-3 rounded-xl hover:opacity-90 transition-all font-medium shadow-sm flex items-center justify-center min-w-[80px] sm:min-w-[100px]"
         title="Add Task"
       >
         <Plus size={18} />

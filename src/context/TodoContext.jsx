@@ -45,8 +45,8 @@ export const TodoProvider = ({ children }) => {
       if (saved) {
         dispatch({ type: 'LOAD_TODOS', payload: JSON.parse(saved) });
       }
-    } catch (e) {
-      console.error("Failed to parse todos_v1 from localStorage", e);
+    } catch {
+      // Failed to parse todos_v1 from localStorage
     }
   }, []);
 

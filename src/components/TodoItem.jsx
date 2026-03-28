@@ -58,40 +58,46 @@ const TodoItem = ({ todo }) => {
 
   return (
     <div
-      className={`flex flex-row items-center gap-4 rounded-xl p-4 w-full border transition-all duration-200 hover:shadow-md ${
-        todo.completed ? 'bg-gray-50 border-gray-100 opacity-75' : 'bg-white border-gray-200 shadow-sm'
+      className={`flex flex-row items-center gap-3 sm:gap-4 rounded-xl p-3 sm:p-4 w-full border transition-all duration-200 ${
+        todo.completed 
+          ? 'bg-gray-50 border-gray-100 opacity-75' 
+          : 'bg-white border-gray-100 hover:shadow-md'
       }`}
     >
       <input
         type="checkbox"
         checked={todo.completed}
         onChange={() => toggleTodo(todo.id)}
-        className="w-5 h-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer transition-colors"
+        className="w-5 h-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500 cursor-pointer transition-colors flex-shrink-0"
       />
       <span
-        className={`flex-1 text-lg transition-colors duration-200 ${
-          todo.completed ? 'line-through text-gray-400' : 'text-gray-800 font-medium'
+        className={`flex-1 text-base sm:text-lg transition-colors duration-200 break-words min-w-0 ${
+          todo.completed 
+            ? 'line-through text-gray-400' 
+            : 'text-gray-700 font-medium'
         }`}
       >
         {todo.text}
       </span>
       
-      {!todo.completed && (
+      <div className="flex flex-row gap-1 flex-shrink-0">
+        {!todo.completed && (
+          <button
+            onClick={() => setIsEditing(true)}
+            className="text-blue-600 hover:bg-blue-50 p-1.5 rounded-lg transition-all"
+            title="Edit"
+          >
+            <Pencil size={16} />
+          </button>
+        )}
         <button
-          onClick={() => setIsEditing(true)}
-          className="text-blue-600 hover:text-blue-800 hover:bg-blue-50 p-2 rounded-lg transition-colors font-medium text-sm border border-transparent hover:border-blue-200"
-          title="Edit"
+          onClick={() => deleteTodo(todo.id)}
+          className="text-red-500 hover:bg-red-50 p-1.5 rounded-lg transition-all"
+          title="Delete"
         >
-          <Pencil size={16} />
+          <Trash2 size={16} />
         </button>
-      )}
-      <button
-        onClick={() => deleteTodo(todo.id)}
-        className="text-red-500 hover:text-red-700 hover:bg-red-50 p-2 rounded-lg transition-colors font-medium text-sm border border-transparent hover:border-red-200"
-        title="Delete"
-      >
-        <Trash2 size={16} />
-      </button>
+      </div>
     </div>
   );
 };
